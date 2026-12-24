@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reply", "add_tasks", "finish_task_ids"],
+  "properties": {
+    "reply": { "type": "string", "description": "What the user reads: a short plain-text answer or confirmation" },
+    "add_tasks": {
+      "type": "array",
+      "description": "Tasks and reminders the app will add to the user's to-do list. Empty unless the user asked for that",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "time", "text"],
+        "properties": {
+          "date": { "type": "string", "description": "YYYY-MM-DD" },
+          "time": { "type": "string", "description": "24-hour HH:MM, or empty if none was given" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "finish_task_ids": { "type": "array", "description": "Ids of open tasks the user says are done", "items": { "type": "integer" } }
+  }
+}

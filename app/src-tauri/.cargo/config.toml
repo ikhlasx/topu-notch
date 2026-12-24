@@ -1,0 +1,6 @@
+[env]
+# whisper.cpp is built through CMake, and on Windows the cmake crate drops /O2 on the way.
+# The compiler also reads options from CL. Without this, speech recognition is over ten times slower.
+CL = "/O2 /Ob2 /DNDEBUG"
+# Don't tune for the build machine only; AVX2 (any PC since about 2015) stays on.
+GGML_NATIVE = "OFF"

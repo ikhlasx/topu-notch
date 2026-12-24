@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="notch" data-state="closed" aria-label="Topu">
+  <div id="pill"><div id="pill-left"></div><div id="pill-right"></div></div>
+  <div id="panel" inert>
+    <header>
+      <h1 id="title"></h1>
+      <nav id="tabs" aria-label="Pages"></nav>
+      <div id="when"></div>
+      <div id="tools"></div>
+    </header>
+    <section id="page"></section>
+    <nav id="dots" aria-label="Pages"></nav>
+    <button class="side" id="prev"></button>
+    <button class="side" id="next"></button>
+  </div>
+  <section id="ask-card" role="alertdialog" aria-label="Claude asks for permission" inert></section>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
